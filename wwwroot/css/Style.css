@@ -1,0 +1,114 @@
+﻿/* Divide a tela em duas colunas: filtros e conteúdo */
+.page {
+    display: flex;
+    gap: 36px;
+    align-items: flex-start;
+    margin-top: 24px;
+}
+
+/* Filtros */
+.filters {
+    width: 250px;
+    flex-shrink: 0;
+    margin-top: 60px;
+}
+
+    .filters form {
+        display: flex;
+        flex-direction: column; /* um item embaixo do outro */
+        gap: 8px;
+    }
+
+    .filters select {
+        padding: 12px;
+        border: 1px solid #ddd;
+        background-color: #fff;
+        margin-bottom: 16px;
+    }
+
+/* Conteúdo */
+.content {
+    flex: 1; /* ocupa o espaço que sobrar */
+    min-width: 0; /* permite a rolagem da tabela */
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+/* Botões: a base é igual, só a cor muda */
+.button {
+    display: inline-block;
+    padding: 12px;
+    border: none;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    color: #fff;
+    filter: brightness(0.9);
+}
+
+.blue {
+    background-color: #008cba;
+}
+
+.green {
+    background-color: #43ac6a;
+}
+
+.orange {
+    background-color: #e99002;
+}
+
+.red {
+    background-color: #f04124;
+}
+
+.purple{
+    background-color: darkorchid;
+}
+
+/* Tabela */
+.table-box {
+    overflow-x: auto; /* rolagem lateral em telas pequenas */
+}
+
+.professionals {
+    width: 100%;
+    border-collapse: collapse; /* junta as bordas */
+    background-color: #eee;
+}
+
+.professionals th,
+.professionals td {
+    border: 1px solid #bbb;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+
+.row-actions {
+    white-space: nowrap;
+}
+
+
+/* Celular: filtros em cima, tabela embaixo */
+@media (max-width: 768px) {
+    .page {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filters {
+        width: 100%;
+        margin-top: 0;
+    }
+}

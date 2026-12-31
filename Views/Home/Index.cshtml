@@ -1,0 +1,95 @@
+﻿@using ProContacts.ViewModels
+@model ProfessionalViewModel
+
+<link rel="stylesheet" href="~/css/Style.css" asp-append-version="true" />
+
+<div class="page">
+
+    <aside class="filters">
+
+        <form asp-action="Filter" asp-controller="Home" method="post">
+
+            <label for="profession">Professions:</label>
+            <select id="profession" name="filter">
+
+                <option value="all">All</option>
+
+                @foreach (var item in Model.Professions)
+                {
+                    <option value="@item.ProfessionId" selected="@(item.ProfessionId == Model.Filters.ProfessionId)">@item.Name</option>
+                }
+
+            </select>
+
+            <label for="gender">Gender:</label>
+            <select id="gender" name="filter">
+
+                <option value="all">All</option>
+
+                @foreach (var item in Model.Genders)
+                {
+                    <option value="@item.GenderId" selected="@(item.GenderId == Model.Filters.GenderId)">@item.Name</option>
+                }
+
+            </select>
+
+            <button type="submit" class="button blue">Filter</button>
+            <a asp-action="Index" asp-route-id="all-all" class="button blue">Clear</a>
+        </form>
+
+    </aside>
+
+
+    <section class="content">
+
+        <div class="actions">
+
+            <a asp-action="CreateProfessional" asp-controller="Home" class="button green">Add Professional</a>
+            <a asp-action="CreateProfession" asp-controller="Home" class="button orange">Add Profession</a>
+            <a asp-action="CreateGender" asp-controller="Home" class="button blue">Add Gender</a>
+
+        </div>
+
+        <div class="table-box">
+
+            <table class="professionals">
+
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Gender</th>
+                        <th>Profession</th>
+                        <th>Description</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var p in Model.Professionals)
+                    {
+                        <tr>
+                            <td>@p.Name</td>
+                            <td>@p.Age</td>
+                            <td>@p.Email</td>
+                            <td>@p.PhoneNumber</td>
+                            <td>@p.Gender.Name</td>
+                            <td>@p.Profession.Name</td>
+                            <td>@p.Description</td>
+                            <td class="row-actions">
+                                <a asp-action="EditProfessionals" asp-controller="Home" asp-route-id="@p.Id" class="button purple">Edit</a>
+                                <a asp-action="RemoveProfessionals" asp-controller="Home" asp-route-id="@p.Id" class="button red">Remove</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
